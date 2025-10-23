@@ -1,30 +1,34 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Index from './pages/Index';
-import Carrito from './pages/Carrito';
-import Productos from './pages/Productos';
-import Contacto from './pages/Contacto';
-import Conocenos from './pages/Conocenos';
-import Despacho from './pages/Despacho';
-import MiCuenta from './pages/MiCuenta';
-import Registrarse from './pages/Registrarse';
-import './App.css';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Footer from './components/Footer.jsx';
 
-function App() {
+import Index from './pages/Index.jsx';
+import Productos from './pages/Productos.jsx';
+import Conocenos from './pages/Conocenos.jsx';
+import Contacto from './pages/Contacto.jsx';
+import MiCuenta from './pages/MiCuenta.jsx';
+import Carrito from './components/Carrito.jsx';
+import Despacho from './pages/Despacho.jsx';
+import Registrarse from './pages/Registrarse.jsx';
+import Navbar from './components/Navbar.jsx';
+
+export default function App() {
   return (
     <BrowserRouter>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/carrito" element={<Carrito />} />
         <Route path="/productos" element={<Productos />} />
-        <Route path="/contacto" element={<Contacto />} />
         <Route path="/conocenos" element={<Conocenos />} />
-        <Route path="/despacho" element={<Despacho />} />
+        <Route path="/contacto" element={<Contacto />} />
         <Route path="/mi-cuenta" element={<MiCuenta />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/despacho" element={<Despacho />} />
         <Route path="/registrarse" element={<Registrarse />} />
+
       </Routes>
-
+      <Footer />
     </BrowserRouter>
-  );
-}
 
-export default App;
+  );
+};
