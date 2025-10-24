@@ -1,3 +1,18 @@
 .navbar {
     background-color: #dbeeb791;
 }
+.top-bar {
+  background-color: #e75480;
+  padding: 0.5rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  z-index: 1040;
+}
+.navbar.fixed-top,
+.fixed-top {
+  top: 56px; 
+  z-index: 1030;
+}

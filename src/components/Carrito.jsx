@@ -1,6 +1,7 @@
 import React from 'react';
-import { useCart } from '../';
+import { useCart } from '../components/CartContext';
 import '../css/carrito.css';
+
 
 export default function Carrito() {
   const { cart, setCart } = useCart();

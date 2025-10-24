@@ -46,7 +46,7 @@ function MiCuenta() {
   };
 
   return (
-    <main className="micuenta mt-5 pt-5">
+    <main className="mi_cuenta">
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-md-10">
@@ -143,7 +143,7 @@ function MiCuenta() {
                     </a>
                   </div>
 
-                  <button type="submit" className="btn btn-pink mb-3 w-100">
+                  <button type="submit" className="btn btn-primary mb-3 w-100">
                     Iniciar sesión
                   </button>
 
@@ -161,7 +161,7 @@ function MiCuenta() {
                 </form>
               </div>
 
-              {/* REGISTRO */}
+              
               <div className="col-md-6">
                 <div className="text-center mb-4">
                   <h3>REGISTRARSE</h3>
