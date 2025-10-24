@@ -51,7 +51,7 @@ button {
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: #f762a0;;
 }
 button:focus,
 button:focus-visible {
@@ -252,6 +252,9 @@ button:focus-visible {
     border: 1px solid #e6d5bc;
     padding: 0;               /* quita padding en la tarjeta para controlar espacio */
     text-align: center;
+    button {
+        background-color: #f762a0;
+    }
 }
 
 .product-card:hover {

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
     return (
-        <footer style={{ backgroundColor: '#c0566fff' }} className="text-dark py-5 mt-5">
+        <footer style={{ backgroundColor: '#ee5e80ff' }} className="text-dark py-5 mt-5">
           <div className="container">
             <div className="row align-items-center">
               <div className="col-md-3 mb-3 text-center text-md-start">
@@ -60,7 +60,9 @@ export default function Footer() {
                 <h5>Mi cuenta</h5>
                 <ul className="list-unstyled">
                   <li>
-                    <a href="#" className="text-dark text-decoration-none">Pedir</a>
+                    <Link to="/productos" className="text-dark text-decoration-none">
+                      Pedir
+                    </Link>
                   </li>
                   <li>
                     <Link to="/mi-cuenta" className="text-dark text-decoration-none">

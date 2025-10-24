@@ -1,15 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useCart } from '../';
 import '../css/carrito.css';
 
 export default function Carrito() {
-  const [cart, setCart] = useState([
-    { id: 1, nombre: "Galletas de mantequilla", precio: 2500, cantidad: 2 },
-    { id: 2, nombre: "Brownie artesanal", precio: 1800, cantidad: 1 },
-  ]);
+  const { cart, setCart } = useCart();
 
-  const calcularTotal = () => {
-    return cart.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
-  };
+  const calcularTotal = () =>
+    cart.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
   const aumentar = (id) => {
     setCart(cart.map(item =>
@@ -31,7 +28,7 @@ export default function Carrito() {
 
   return (
     <div className="container mt-5">
-      <h4 className="mb-4">🛒 Resumen de compra</h4>
+      <h4 className="mb-4">Resumen de compra</h4>
 
       {cart.length === 0 ? (
         <p>Tu carrito está vacío.</p>
@@ -62,5 +59,5 @@ export default function Carrito() {
       <button className="btn btn-pink" id="checkout-btn">Finalizar compra</button>
     </div>
   );
-}
+};
 
