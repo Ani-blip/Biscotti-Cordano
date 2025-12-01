@@ -1,5 +1,5 @@
 .navbar {
-    background-color: #dbeeb791;
+    background-color: #f7c75f91;
 }
 .top-bar {
   background-color: #e75480;
@@ -15,4 +15,104 @@
 .fixed-top {
   top: 56px; 
   z-index: 1030;
+}
+.top-bar {
+  background-color: #e75480;
+  padding: 0.5rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  z-index: 1040;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-top {
+  color: #fff !important;
+  background: transparent;
+  border: none;
+  font-weight: bold;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+.btn-top i {
+  font-size: 1.3rem;
+  margin-right: 0.3rem;
+}
+.btn-top:hover {
+  text-decoration: underline;
+  background: transparent;
+  color: #ffe0f0 !important;
+}
+
+.navbar {
+  background-color: #f7c75f91;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 100%;
+  z-index: 1030;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.navbar .nav-link {
+  color: #5c3d2e;
+  font-weight: 500;
+  margin: 0 0.5rem;
+  transition: color 0.3s ease;
+}
+.navbar .nav-link:hover {
+  color: #e75480;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #5c3d2e;
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+}
+.navbar-brand:hover {
+  color: #e75480;
+}
+
+.navbar form input {
+  font-size: 0.9rem;
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+}
+.navbar form button {
+  font-size: 0.9rem;
+  border-radius: 20px;
+  background-color: #e75480;
+  color: white;
+  font-weight: bold;
+  padding: 0.4rem 1rem;
+}
+
+.navbar-toggler {
+  border: none;
+}
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+.navbar-collapse {
+  justify-content: flex-end;
+}
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem;
+  }
+  .navbar .nav-link {
+    margin: 0 0.2rem;
+    font-size: 0.9rem;
+  }
+  .navbar-brand {
+    font-size: 1rem;
+  }
 }

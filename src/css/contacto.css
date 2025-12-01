@@ -1,4 +1,6 @@
-.principalc {
-    padding-top: 100px;
-    
+.w-100 {
+    max-width: 900px;
+    padding-top: 80px;
+    margin-top: 100px;
 }
+

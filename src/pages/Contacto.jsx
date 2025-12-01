@@ -64,8 +64,8 @@ export default function Contacto() {
   };
 
   return (
-    <div className="Principalc d-flex justify-content-center align-items-center bg-light" style={{ minHeight: "100vh" }}>
-    <main className="w-100" style={{ maxWidth: "900px", paddingTop: "80px" }}>
+    <div className="Principalc d-flex justify-content-center bg-light">
+    <main className="w-100" >
       <div className="container text-center mb-5">
         <h1 className="display-5 fw-bold text-pink">Contáctanos</h1>
         <p className="lead">Estamos aquí para ayudarte. Escríbenos y te responderemos pronto.</p>

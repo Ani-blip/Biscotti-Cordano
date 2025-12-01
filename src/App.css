@@ -1,3 +1,4 @@
+/* === ESTRUCTURA GENERAL === */
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -5,290 +6,79 @@
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.main-content {
+  padding-top: 116px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
   }
-  to {
-    transform: rotate(360deg);
+  a:hover {
+    color: #747bff;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* === BOTONES PERSONALIZADOS === */
+.bg-warning {
+  background-color: rgb(255, 134, 154) !important;
 }
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-
-.bg-warning{
-    background-color: rgb(255, 134, 154) !important;
-}
 .btn-pink {
-    background-color: #e75480;
-    color: #fff !important;
-    border: none;
-    margin-left: 0.5rem;
+  background-color: #e75480;
+  color: #fff !important;
+  border: none;
+  margin-left: 0.5rem;
 }
 .btn-pink:hover {
-    background-color: #d13c6a;
-    color: #fff !important;
-}
-.top-bar {
-    background-color: #e75480;
-    padding: 0.5rem 0;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1040;
+  background-color: #d13c6a;
+  color: #fff !important;
 }
 
-.btn-top {
-    color: #fff !important;
-    background: transparent;
-    border: none;
-    font-weight: bold;
-    margin-left: 1rem;
-}
-.btn-top i {
-    font-size: 1.3rem;
-    margin-right: 0.3rem;
-}
-.btn-top:hover {
-    text-decoration: underline;
-    background: transparent;
-}
-.fixed-top {
-    top: 48px; /* Ajusta según el alto de tu barra rosada */
-}
-
-/* Cambia el color del check al estar seleccionado */
+/* === FORMULARIOS === */
 .form-check-input:checked {
-    background-color: #e75480;
-    border-color: #e75480;
+  background-color: #e75480;
+  border-color: #e75480;
 }
 
-
-/* Conocenos - Sobre Mi */
-
-.sobre-mi {
-  display: flex;
-  align-items: center;            /* Centra verticalmente los hijos */
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem 10%;
-  font-family: "Roboto", sans-serif;
-  max-width: 1200px;
-  margin: 0 auto;
-  min-height: 500px;              /* Asegura suficiente altura para centrar */
-  margin-top: 6rem;
-}
-
-.sobre-mi-img {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;            /* Centra la imagen verticalmente */
-}
-
-.sobre-mi-img img {
-  width: 100%;
-  max-width: 350px;
-  object-fit: cover;
-  border-radius: 20px;
-  border: 4px solid #f8cdd9;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  
-}
-
-
-/* Texto */
-.sobre-mi-texto {
-  flex: 1;
-}
-
-.sobre-mi-texto h4 {
-  color: #e87ca3; /* Rosa pastel */
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
-}
-
-.sobre-mi-texto h2 {
-  font-size: 2.3rem;
-  color: #d14779; /* Rosa más fuerte */
-  font-family: "Pacifico", cursive; /* Tipografía elegante */
-  margin-bottom: 1rem;
-}
-
-.sobre-mi-texto p {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #333;
-  margin-bottom: 1rem;
-}
-
-.sobre-mi-texto strong {
-  font-weight: bold;
-  color: #444;
-}
-
-/* Developers */
-
-.profile-section {
-  padding: 3rem 0;
-  background-color: #f8f9fa;
-  margin-top: 4rem;
-}
-
-.profile-section__title {
-  text-align: center;
-  color: #dc3545;
-  margin-bottom: 2rem;
-}
-
-.profile-card {
-  display: flex;
-  align-items: center;
-  margin-bottom: 2rem;
-}
-
-.profile-card__img {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.profile-card__info {
-  margin-left: 1rem;
-}
-
-.profile-card__name {
-  margin: 0;
-  color: #e83e8c;
-  font-size: 1.25rem;
-}
-
-.profile-card__bio {
-  margin: 0;
-  color: #e83e8c;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-/* ================================= */ 
-
+/* === CONTENEDOR PRINCIPAL === */
 .Principal {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-
-/* Estilos para el encabezado */
-
-/* ESTILOS PARA EL CATÁLOGO DE PRODUCTOS */
-/* ESTILOS PARA EL CATÁLOGO DE PRODUCTOS */
-.catalog-title {
-    text-align: center;
-    color: #8b4513;
-    margin: 40px 0 20px;
-    font-weight: bold;
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    margin: 30px 0;
-    padding: 0 15px;
-}
-
-.product-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid #e6d5bc;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.2);
-}
-
-.product-image {
-    height: 180px;
-    background-color: #f1e1c6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #a67c52;
-    font-size: 3.5rem;
-}
-
-.product-info {
-    padding: 20px;
-}
-
-.product-name {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-    color: #5c3d2e;
-    font-weight: 600;
-}
-
-.product-price {
-    font-size: 1.1rem;
-    color: #8b4513;
-    font-weight: bold;
-}
-
-.product-description {
-    margin-top: 10px;
-    color: #7d5d3b;
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.catalog-divider {
-    height: 3px;
-    width: 80px;
-    background: linear-gradient(to right, #e6b17e, #8b4513);
-    margin: 0 auto 30px;
-    border-radius: 3px;
-}
-
-@media (max-width: 768px) {
-    .products-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
-    
-    .product-image {
-        height: 160px;
-        font-size: 3rem;
-    }
 }

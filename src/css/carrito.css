@@ -1,0 +1,19 @@
+.btn-pink {
+  background-color: #f762a0;
+  color: white;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-pink:hover {
+  background-color: #e75480;
+}
+.container-carrito {
+  margin-top: 160px;
+  margin-bottom: 100px;
+}
+
+.text-center {
+  text-align: center;
+  margin-top: auto;
+}

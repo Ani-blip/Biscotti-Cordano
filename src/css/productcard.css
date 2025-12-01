@@ -81,3 +81,6 @@
     margin: 0 auto 30px;
     border-radius: 3px;
 }
+.products-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* antes 280px */
+}

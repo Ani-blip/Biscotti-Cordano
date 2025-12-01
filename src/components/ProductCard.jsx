@@ -1,8 +1,7 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import "../css/productcard.css"; 
 
-export default function ProductCard({ image, name, price, description, link }) {
+export default function ProductCard({ id, image, name, price, description, onAdd }) {
   return (
     <div className="product-card">
       <div className="product-image-container">
@@ -12,7 +11,9 @@ export default function ProductCard({ image, name, price, description, link }) {
         <h3 className="product-name">{name}</h3>
         <p className="product-price">{price}</p>
         <p className="product-description">{description}</p>
-        <button className="btn btn-primary btn-sm mt-2">Agregar al carrito</button>
+        <button className="btn btn-primary btn-sm mt-2" onClick={onAdd}>
+          Agregar al carrito
+        </button>
       </div>
     </div>
   );
