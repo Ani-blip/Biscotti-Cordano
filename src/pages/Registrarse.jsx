@@ -128,7 +128,7 @@ export default function Registrarse() {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center min-vh-100">
+        <div className="container-carr d-flex justify-content-center align-items-center ">
             <div className="container mt-5" style={{ maxWidth: '600px' }}>
                 <h3 className="text-center mb-4">Registrarse</h3>
                 

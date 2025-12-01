@@ -23,7 +23,6 @@ function ProductsTab() {
     useEffect(() => {
         async function fetchAdminProducts() {
             try {
-                // APUNTA A 8082
                 const res = await fetch(`${PRODUCTS_API_BASE_URL}/admin`, {
                     headers: {
                         "Authorization": `Bearer ${token}`
@@ -58,7 +57,7 @@ function ProductsTab() {
         localStorage.setItem('admin_productos', JSON.stringify(productos));
     }, [productos]);
     
-    // 3. Modificar handleAdd para usar la API (API ADMIN POST)
+    // 3. Modificar handleAdd
     const handleAdd = async () => {
         const nuevo = {
             name: form.name || 'Sin nombre',
@@ -68,7 +67,6 @@ function ProductsTab() {
         };
         
         try {
-            // APUNTA A 8082
             const res = await fetch(`${PRODUCTS_API_BASE_URL}/admin`, {
                 method: "POST",
                 headers: {
@@ -95,7 +93,7 @@ function ProductsTab() {
         }
     };
     
-    // 4. Modificar handleSaveEdit para usar la API (API ADMIN PUT)
+    // 4. Modificar handleSaveEdit
     const handleSaveEdit = async () => {
         const updatedData = {
             name: form.name,
@@ -105,7 +103,6 @@ function ProductsTab() {
         };
 
         try {
-            // APUNTA A 8082
             const res = await fetch(`${PRODUCTS_API_BASE_URL}/admin/${editing}`, {
                 method: "PUT",
                 headers: {
@@ -133,10 +130,14 @@ function ProductsTab() {
         }
     };
     
-    // 5. Modificar handleDelete para usar la API (API ADMIN DELETE)
+    // 5. Modificar handleDelete CON CONFIRMACIÓN
     const handleDelete = async (id) => {
+        // --- INICIO CONFIRMACIÓN ---
+        const confirmacion = window.confirm("⚠️ ¿Estás seguro de que deseas eliminar este producto?");
+        if (!confirmacion) return; // Si cancela, no hace nada
+        // --- FIN CONFIRMACIÓN ---
+
         try {
-            // APUNTA A 8082
             const res = await fetch(`${PRODUCTS_API_BASE_URL}/admin/${id}`, {
                 method: "DELETE",
                 headers: {
@@ -220,7 +221,6 @@ function UsersTab() {
     useEffect(() => {
         async function cargarUsuarios() {
         try {
-            // APUNTA A 8081
             const res = await fetch(USERS_API_BASE_URL, { 
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -250,12 +250,10 @@ function UsersTab() {
     const handleSaveUser = async () => {
         try {
         const body = {
-            // CRÍTICO: Aquí debes enviar firstname y username, no nombre y email
             firstname: userForm.nombre, 
             username: userForm.email
         };
 
-        // APUNTA A 8081
         const res = await fetch(`${USERS_API_BASE_URL}/${editingUser}`, {
             method: "PUT",
             headers: {
@@ -278,19 +276,24 @@ function UsersTab() {
         }
     };
 
+    // 5. Modificar handleDeleteUser CON CONFIRMACIÓN
     const handleDeleteUser = async (id) => {
+        // --- INICIO CONFIRMACIÓN ---
+        const confirmacion = window.confirm("⚠️ ¿Estás seguro de que deseas eliminar este usuario?");
+        if (!confirmacion) return; // Si cancela, no hace nada
+        // --- FIN CONFIRMACIÓN ---
+
         try {
-        // APUNTA A 8081
-        const res = await fetch(`${USERS_API_BASE_URL}/${id}`, {
-            method: "DELETE",
-            headers: {
-            "Authorization": `Bearer ${token}`
-            }
-        });
+            const res = await fetch(`${USERS_API_BASE_URL}/${id}`, {
+                method: "DELETE",
+                headers: {
+                "Authorization": `Bearer ${token}`
+                }
+            });
 
-        if (!res.ok && res.status !== 204) throw new Error("Error eliminando usuario");
+            if (!res.ok && res.status !== 204) throw new Error("Error eliminando usuario");
 
-        setUsers(users.filter(u => u.id !== id));
+            setUsers(users.filter(u => u.id !== id));
 
         } catch (err) {
         console.error("Error eliminando usuario:", err);
@@ -309,7 +312,6 @@ function UsersTab() {
             {editingUser && <p>Editando usuario #{editingUser}</p>}
 
             <div className="admin-form mb-3 d-flex gap-2 flex-wrap">
-                {/* NOTA: Estos inputs aún usan 'nombre' y 'email' en el estado, pero el submit falla en la API por el formato */}
                 <input name="nombre" value={userForm.nombre} onChange={handleUserChange} className="form-control" placeholder="Nombre" />
                 <input name="email" value={userForm.email} onChange={handleUserChange} className="form-control" placeholder="Email" />
 
@@ -398,7 +400,7 @@ export default function AdminPanel() {
         const user = JSON.parse(localStorage.getItem('user'));
         const token = localStorage.getItem('token');
         
-        // CORRECCIÓN CLAVE: Verificar si el rol incluye 'ADMIN'
+        // Comprobar si el rol incluye ADMIN
         const isAdmin = user?.role?.toUpperCase().includes("ADMIN"); 
         
         if (!token || !isAdmin) {
@@ -407,9 +409,8 @@ export default function AdminPanel() {
     }, [navigate]);
 
     return (
-        // 1. Contenedor para centrar el panel completo
-        <div className="d-flex justify-content-center">
-            <div className="container-admin col-12 col-md-8 col-lg-6 mt-4"> 
+        <div className="container-admin d-flex justify-content-center">
+            <div className="container col-12 col-md-8 col-lg-6 mt-4"> 
                 <h2 className="mb-4 text-center">Panel de Administración</h2>
                 <div className="mb-4 d-flex justify-content-center">
                     <button className={`btn ${tab==='products'?'btn-pink':'btn-outline-secondary'} me-2`} onClick={() => setTab('products')}>Productos</button>
