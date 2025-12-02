@@ -7,7 +7,7 @@ export default function Conocenos() {
     <div className="Principal">
 
       <main style={{ paddingTop: '100px' }}>
-        {/* Información personal */}
+        
         <section className="sobre-mi container d-flex flex-column flex-md-row align-items-center gap-4 my-5">
           <div className="sobre-mi-img">
             <img
@@ -28,7 +28,6 @@ export default function Conocenos() {
           </div>
         </section>
 
-        {/* Developers */}
         <section className="profile-section py-5 bg-light">
           <div className="container">
             <h2 className="profile-section__title mb-4">Desarrolladores</h2>

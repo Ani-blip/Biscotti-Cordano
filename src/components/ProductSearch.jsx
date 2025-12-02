@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-// 1. URL del Servicio de Productos (Puerto 8082)
+//URL del Servicio de Productos (Puerto 8082)
 const API_BASE_URL = "http://localhost:8082/api/v1/products";
 
-// 2. Función auxiliar para arreglar las URLs de las imágenes
+//Función auxiliar para arreglar las URLs de las imágenes
 const getFullImageUrl = (path) => {
   if (path && path.startsWith('/')) {
     return `http://localhost:8082${path}`;
@@ -27,7 +27,7 @@ export default function ProductSearch() {
       } else {
         setSuggestions([]);
       }
-    }, 300); // Debounce de 300ms
+    }, 300);
 
     return () => clearTimeout(timer);
   }, [searchTerm]);
@@ -36,20 +36,18 @@ export default function ProductSearch() {
     try {
       setLoading(true);
       
-      // 3. Petición directa al endpoint de búsqueda pública en 8082
+      //Petición directa al endpoint de búsqueda pública en 8082
       const response = await fetch(`${API_BASE_URL}/public/search?name=${encodeURIComponent(searchTerm)}`);
       
       if (!response.ok) throw new Error("Error en búsqueda");
       
       const data = await response.json();
-
-      // 4. Formatear datos (especialmente la imagen)
       const results = data.map(p => ({
           ...p,
-          image: getFullImageUrl(p.imageUrl || p.image) // Corregimos la imagen aquí
+          image: getFullImageUrl(p.imageUrl || p.image)
       }));
 
-      setSuggestions(results.slice(0, 5)); // Máximo 5 sugerencias
+      setSuggestions(results.slice(0, 5)); 
       setShowSuggestions(true);
     } catch (error) {
       console.error("Error al buscar:", error);
@@ -68,10 +66,7 @@ export default function ProductSearch() {
   };
 
   const handleSuggestionClick = (productId) => {
-    // Navegar al detalle del producto (asegúrate de tener esta ruta definida)
     navigate(`/producto/${productId}`); 
-    // O si prefieres ir al catálogo filtrado por ese nombre:
-    // navigate(`/productos?search=${encodeURIComponent(searchTerm)}`);
     
     setShowSuggestions(false);
     setSearchTerm("");
@@ -108,7 +103,6 @@ export default function ProductSearch() {
         </div>
       </form>
 
-      {/* --- Menú de Sugerencias --- */}
       {showSuggestions && suggestions.length > 0 && (
         <div 
           className="position-absolute w-100 bg-white border rounded shadow-lg mt-1"
@@ -150,13 +144,12 @@ export default function ProductSearch() {
               </button>
             ))}
           </div>
-          
-          {/* Botón ver todos */}
+
           <div className="p-2 text-center border-top bg-light">
             <small 
                 className="text-primary fw-bold" 
                 style={{ cursor: "pointer" }}
-                onMouseDown={() => { // onMouseDown ocurre antes que onBlur
+                onMouseDown={() => { 
                     navigate(`/productos?search=${encodeURIComponent(searchTerm)}`);
                     setShowSuggestions(false);
                 }}

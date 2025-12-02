@@ -166,17 +166,14 @@ function MiCuenta() {
                                                 onChange={handleChange}
                                                 disabled={loading}
                                             />
-                                            {/* 💡 CORRECCIÓN: SOLO EL OJO */}
                                             <span
                                                 className="input-group-text password-toggle"
                                                 onClick={() => setShowPassword(!showPassword)}
                                                 style={{ cursor: "pointer" }}
                                             >
-                                                {/* Contenido vacío para que solo se vea el ícono de fondo */}
-                                                {/* 1. Este span contiene el ícono de ojo estilizado vía CSS */}
+
                                                 &nbsp; 
                                             </span>
-                                            {/* 2. Eliminamos el span adicional que decía Mostrar/Ocultar para evitar el texto */}
                                         </div>
                                         {errors.password && (
                                             <div className="invalid-feedback d-block">

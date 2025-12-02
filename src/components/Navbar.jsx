@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import ProductSearch from './ProductSearch'; // 👈 1. Importamos el componente
+import ProductSearch from './ProductSearch';
 import '../css/navbar.css';
 
 const Navbar = () => {
     return (
         <header>
-            {/* Barra Superior (Top Bar) */}
             <div className="top-bar d-flex justify-content-end align-items-center px-3">
                 <Link to="/carrito" className="btn btn-top">
                     <i className="fas fa-shopping-cart" /> Carrito
@@ -16,10 +15,9 @@ const Navbar = () => {
                 </Link>
             </div>
 
-            {/* Barra de Navegación Principal */}
             <nav className="navbar navbar-expand-lg navbar-light fixed-top">
                 <div className="container">
-                    {/* Logo y Marca */}
+
                     <Link className="navbar-brand" to="/">
                         <img
                             src="/img/logo1.png"
@@ -30,7 +28,6 @@ const Navbar = () => {
                         <i className="bi bi-house-heart-fill pet-icon" /> Biscotti Cordano
                     </Link>
 
-                    {/* Botón para móviles (Toggler) */}
                     <button
                         className="navbar-toggler"
                         type="button"
@@ -43,9 +40,7 @@ const Navbar = () => {
                         <span className="navbar-toggler-icon" />
                     </button>
 
-                    {/* Contenido Colapsable */}
                     <div className="collapse navbar-collapse" id="navbarNav">
-                        {/* Enlaces de Navegación */}
                         <ul className="navbar-nav ms-auto align-items-center">
                             <li className="nav-item">
                                 <Link className="nav-link" to="/">
@@ -68,8 +63,6 @@ const Navbar = () => {
                                 </Link>
                             </li>
                         </ul>
-
-                        {/* 💡 2. INTEGRACIÓN DEL BUSCADOR INTELIGENTE 💡 */}
                         <div className="d-flex ms-lg-3 mt-3 mt-lg-0">
                             <ProductSearch />
                         </div>

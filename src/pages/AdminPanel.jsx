@@ -2,12 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/admin.css';
 
-// ===========================================
-// CRÍTICO: URLs DE BACKEND DIRECTAS
-// ===========================================
+
 // Servicio de Productos (Puerto 8082)
 const PRODUCTS_API_BASE_URL = "http://localhost:8082/api/v1/products"; 
-// Servicio de Autenticación (Puerto 8081) - para usuarios admin
+// Servicio de Autenticación (Puerto 8081)
 const USERS_API_BASE_URL = "http://localhost:8081/api/v1/admin/users"; 
 
 // ───────────────────────────────────────────
@@ -19,7 +17,7 @@ function ProductsTab() {
     const [form, setForm] = useState({ name: '', price: '', image: '', description: '' });
     const token = localStorage.getItem("token");
 
-    // 1. Cargar productos desde el backend (API ADMIN)
+    // Cargar productos desde el backend (API ADMIN)
     useEffect(() => {
         async function fetchAdminProducts() {
             try {
@@ -52,12 +50,10 @@ function ProductsTab() {
     }, [token]);
 
 
-    // 2. Guardar productos en localStorage (como fallback)
     useEffect(() => {
         localStorage.setItem('admin_productos', JSON.stringify(productos));
     }, [productos]);
     
-    // 3. Modificar handleAdd
     const handleAdd = async () => {
         const nuevo = {
             name: form.name || 'Sin nombre',
@@ -93,7 +89,6 @@ function ProductsTab() {
         }
     };
     
-    // 4. Modificar handleSaveEdit
     const handleSaveEdit = async () => {
         const updatedData = {
             name: form.name,
@@ -130,12 +125,11 @@ function ProductsTab() {
         }
     };
     
-    // 5. Modificar handleDelete CON CONFIRMACIÓN
     const handleDelete = async (id) => {
-        // --- INICIO CONFIRMACIÓN ---
+        
         const confirmacion = window.confirm("⚠️ ¿Estás seguro de que deseas eliminar este producto?");
-        if (!confirmacion) return; // Si cancela, no hace nada
-        // --- FIN CONFIRMACIÓN ---
+        if (!confirmacion) return;
+        
 
         try {
             const res = await fetch(`${PRODUCTS_API_BASE_URL}/admin/${id}`, {
@@ -276,12 +270,11 @@ function UsersTab() {
         }
     };
 
-    // 5. Modificar handleDeleteUser CON CONFIRMACIÓN
     const handleDeleteUser = async (id) => {
-        // --- INICIO CONFIRMACIÓN ---
+       
         const confirmacion = window.confirm("⚠️ ¿Estás seguro de que deseas eliminar este usuario?");
-        if (!confirmacion) return; // Si cancela, no hace nada
-        // --- FIN CONFIRMACIÓN ---
+        if (!confirmacion) return;
+        
 
         try {
             const res = await fetch(`${USERS_API_BASE_URL}/${id}`, {
@@ -395,7 +388,7 @@ export default function AdminPanel() {
     const [tab, setTab] = useState('products');
     const navigate = useNavigate();
 
-    // *** VALIDACIÓN DE ADMIN ***
+    //VALIDACIÓN DE ADMIN
     useEffect(() => {
         const user = JSON.parse(localStorage.getItem('user'));
         const token = localStorage.getItem('token');

@@ -6,7 +6,7 @@ import "../css/productos.css";
 const API_BASE_URL = "http://localhost:8082/api/v1/products";
 
 export default function Productos() {
-  const [productos, setProductos] = useState([]); // 👈 Ahora los productos son un estado
+  const [productos, setProductos] = useState([]); 
   const [loading, setLoading] = useState(true); // Estado de carga
   
   // Estados de los filtros
@@ -31,10 +31,7 @@ export default function Productos() {
           throw new Error('Error al cargar productos');
         }
         const data = await response.json();
-        
-        // ⚠️ Nota: Los precios en tu backend son BigDecimal, en tu mock son strings. 
-        // Debes ajustar el tipo de dato en tu backend o parsearlo aquí si es necesario.
-        // Asumiendo que la respuesta ProductSummaryResponse devuelve name, price, description, imageUrl, id:
+        // Formatear los productos para que coincidan con lo que espera ProductCard   
         const productosFormateados = data.map(p => ({
             ...p,
             // Renombramos 'imageUrl' a 'image' para que funcione con ProductCard
@@ -91,9 +88,7 @@ export default function Productos() {
 
   // Agregar al carrito con mensaje
   const handleAgregarAlCarrito = (producto) => {
-    // ⚠️ Importante: El producto que agregas ahora viene del backend, 
-    // por lo que tiene precio como STRING (ej: "$7.490").
-    // Debes normalizar el precio a un número para que Carrito.jsx pueda hacer cálculos
+   
     const precioNumerico = parseFloat(producto.price.replace('$', '').replace('.', '').replace(',', '.'));
 
     addToCart({
@@ -109,7 +104,6 @@ export default function Productos() {
 
   return (
     <div className="container m-5 pt-5">
-      {/* ... (Resto del JSX sin cambios importantes en la estructura) */}
         
       {mensajeGlobal && (
         <div className="toast-mensaje">
@@ -120,14 +114,13 @@ export default function Productos() {
       <div className="row">
         {/* Filtro lateral */}
         <div className="col-md-3">
-          {/* ... (Controles de filtro) ... */}
+
         </div>
 
         {/* Productos */}
         <div className="col-md-9" style={{ marginTop: "60px" }}>
           <div className="d-flex justify-content-between align-items-center mb-4">
             <h2>Nuestros Productos</h2>
-            {/* ... (Select de ordenar) ... */}
           </div>
           
           {loading && <p className="text-center mt-5">Cargando productos...</p>}
@@ -137,7 +130,7 @@ export default function Productos() {
               {!loading && productosFiltrados.length > 0 ? (
                 productosFiltrados.map((p) => ( // Usamos 'p.id' como key si viene del backend, pero 'i' sigue siendo seguro si no hay id
                   <ProductCard
-                    key={p.id} // 👈 Usamos el ID del backend como key
+                    key={p.id} 
                     id={p.id}
                     image={p.image}
                     name={p.name}

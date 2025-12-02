@@ -83,7 +83,7 @@ export default function Registrarse() {
         console.log('URL del backend:', AUTH_API_URL); 
 
         try {
-            // CRÍTICO: Usamos AUTH_API_URL que es 8081
+            //Usamos AUTH_API_URL que es 8081
             const response = await fetch(AUTH_API_URL, {
                 method: "POST",
                 headers: {
@@ -101,8 +101,7 @@ export default function Registrarse() {
             if (response.ok) {
                 console.log('Registro exitoso!');
                 alert('¡Cuenta creada con éxito! Por favor, inicia sesión.');
-                
-                // Eliminamos el autologin (buena práctica para este flujo)
+                // Limpiar tokens previos si existen
                 localStorage.removeItem("token");
                 localStorage.removeItem("user");
 

@@ -6,7 +6,7 @@ import ProductCard from "../components/ProductCard";
 // URL para el endpoint público de productos
 const API_BASE_URL = "http://localhost:8082/api/v1/products";
 
-// 💡 FUNCIÓN CLAVE: Convierte rutas relativas a absolutas para el servidor 8082
+//Convierte rutas relativas a absolutas para el servidor 8082
 const getFullImageUrl = (path) => {
     // Si la ruta es relativa y comienza con '/', le anteponemos el origen del servidor de productos (8082)
     if (path && path.startsWith('/')) {
@@ -38,7 +38,7 @@ export default function Index() {
                 // Mapear y formatear la respuesta del backend
                 const productosFormateados = data.map(p => ({
                     ...p,
-                    // CRÍTICO: Usamos la función correctora para asegurar la URL completa
+                    //Usamos la función correctora para asegurar la URL completa
                     image: getFullImageUrl(p.imageUrl || p.image), 
                     price: `$${(p.price || 0).toLocaleString('es-CL')}` 
                 }));
